@@ -13,6 +13,8 @@ typedef vector<vector<int>> Chromosome;
 
 mt19937 gen(random_device{}());
 
+constexpr int POPULATION_SIZE = 40;
+
 vector<string> readInstance(const string& filename) {
     vector<string> sequences;
     string line;
@@ -172,16 +174,7 @@ int main() {
         cout << sequence << endl;
     }
 
-    //=================================================
-    
-    //TODO przeróbka na CONST
-    
-    int pop_s;
-    cout << endl << "Enter the population size: ";
-    cin >> pop_s;
-    //=================================================
-
-    vector<Chromosome> population = generatePopulation(sequences, pop_s);
+    vector<Chromosome> population = generatePopulation(sequences, POPULATION_SIZE);
 
     cout << endl << "Population size: " << population.size() << endl;
 
@@ -199,5 +192,6 @@ int main() {
     int parent1 = tournamentSelection(population, fitness);
     int parent2 = tournamentSelection(population, fitness);
 
-    cout << endl << "Choosen parents: " << parent1 + 1 << " (fitness: " << fitness[parent1] << ") and " << parent2 + 1 << " (fitness: " << fitness[parent2] << ")" << endl;
+    cout << endl << "Choosen parents: " << parent1 + 1 << " (fitness: " << fitness[parent1] << ") and "
+    << parent2 + 1 << " (fitness: " << fitness[parent2] << ")" << endl;
 }
