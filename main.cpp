@@ -11,7 +11,7 @@ using namespace std;
 
 typedef vector<vector<int>> Chromosome;
 
-vector<string> readInstance(string filename) {
+vector<string> readInstance(const string& filename) {
     vector<string> sequences;
     string line;
 
@@ -99,6 +99,36 @@ vector<vector<int>> generateIndividual(vector<string> sequences) {
         return result;
     }
 
+int calculateFitness(const Chromosome& chromosome, const vector<string>& sequences) {
+    if (chromosome.empty() || chromosome[0].empty()) return 0;
+
+    size_t k = chromosome.size();       // Liczba sekwencji
+    size_t L = chromosome[0].size();    // Długość dopasowania (liczba kolumn)
+    vector<size_t> p(k, 0);    // Wektor liczby wykorzystanych liter
+    vector<char> colChars(k);           // Wektor przechowujący znaki luk i aminokwasów w bieżącej kolumnie
+    int SP = 0;
+
+    // Odwarzanie znaków aminokwasów w bieżącej
+    for (size_t col = 0; col < L; ++col) {
+        for (size_t i = 0; i < k; ++i) {
+            if (chromosome[i][col] == 1) {
+                colChars[i] = sequences[i][p[i]];
+                p[i]++;
+            } else {
+                colChars[i] = '-';
+            }
+        }
+
+        // Sum-of-Pairs
+        for (size_t i = 0; i < k; ++i) {
+            for (size_t j = i + 1; j < k; ++j) {
+                SP += blosum::score(colChars[i], colChars[j]);
+            }
+        }
+    }
+
+    return SP;
+}
 
 int main() {
     string filename;
