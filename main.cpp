@@ -7,8 +7,9 @@
 
 using namespace std;
 
-vector<string> readInstance(string filename) {
+typedef vector<vector<int>> Chromosome;
 
+vector<string> readInstance(string filename) {
     vector<string> sequences;
     string line;
 
