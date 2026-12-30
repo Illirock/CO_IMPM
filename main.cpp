@@ -139,7 +139,7 @@ int main() {
     cout << "Enter the name of the instance: ";
     cin >> filename;
 
-    filename += ".txt";
+    filename += (filename.size() >= 4 && filename.substr(filename.size() - 4) == ".txt") ? "" : ".txt";
 
     vector<string> sequences = readInstance(filename);
 
@@ -158,5 +158,4 @@ int main() {
 
         cout << "Individual " << i + 1 << " | Fitness: " << fitness << endl;
     }
-
 }
