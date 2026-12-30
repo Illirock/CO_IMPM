@@ -34,12 +34,9 @@ vector<string> readInstance(const string& filename) {
     return sequences;
 }
 
-vector<vector<int>> generateIndividual(vector<string> sequences) {
-
-        // Losowanie
+Chromosome generateIndividual(const vector<string>& sequences) {
         static mt19937 gen(random_device{}());
 
-        // Znalezienie najdluzszej sekwencji i sumy dlugosci
         int maxLength = 0;
         int sumLength = 0;
 
@@ -57,7 +54,7 @@ vector<vector<int>> generateIndividual(vector<string> sequences) {
         int L = maxLength + dist(gen);
 
         // Tworzenie macierzy wypelnionej zerami
-        vector<vector<int>> chromosome(sequences.size(), vector<int>(L, 0));
+        Chromosome chromosome(sequences.size(), vector<int>(L, 0));
 
         // Losowanie pozycji jedynek dla kazdego wiersza
         for (int i = 0; i < sequences.size(); i++) {
@@ -76,10 +73,9 @@ vector<vector<int>> generateIndividual(vector<string> sequences) {
         }
 
         // Usuwanie kolumn skladajacych sie z samych zer
-        vector<vector<int>> result(sequences.size());
+        Chromosome result(sequences.size());
 
         for (int col = 0; col < L; col++) {
-
             bool hasOne = false;
 
             for (int row = 0; row < sequences.size(); row++) {
@@ -97,7 +93,7 @@ vector<vector<int>> generateIndividual(vector<string> sequences) {
         }
 
         return result;
-    }
+}
 
 int calculateFitness(const Chromosome& chromosome, const vector<string>& sequences) {
     if (chromosome.empty() || chromosome[0].empty()) return 0;
