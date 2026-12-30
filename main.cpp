@@ -123,6 +123,16 @@ int calculateFitness(const Chromosome& chromosome, const vector<string>& sequenc
     return SP;
 }
 
+vector<Chromosome> generatePopulation(const vector<string>& sequences, int populationSize) {
+    vector<Chromosome> population;
+
+    for (int i = 0; i < populationSize; i++) {
+        population.push_back(generateIndividual(sequences));
+    }
+
+    return population;
+}
+
 int main() {
     string filename;
 
@@ -139,18 +149,14 @@ int main() {
         cout << sequence << endl;
     }
 
-    Chromosome chromosome = generateIndividual(sequences);
+    vector<Chromosome> population = generatePopulation(sequences, 40);
 
-    cout << "\nWygenerowany osobnik:\n";
+    cout << endl << "Population size: " << population.size() << endl;
 
-    for (const auto& row : chromosome) {
-        for (int bit : row) {
-            cout << bit << " ";
-        }
-        cout << endl;
+    for (int i = 0; i < population.size(); i++) {
+        int fitness = calculateFitness(population[i], sequences);
+
+        cout << "Individual " << i + 1 << " | Fitness: " << fitness << endl;
     }
 
-    int fitness = calculateFitness(chromosome, sequences);
-
-    cout << endl << "Fitness (SP): " << fitness << endl;
 }
