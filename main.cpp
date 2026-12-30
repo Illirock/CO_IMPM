@@ -36,14 +36,14 @@ vector<string> readInstance(string filename) {
 int main() {
     string filename;
 
-    cout << "Podaj nazwe instancji: ";
+    cout << "Enter the name of the instance: ";
     cin >> filename;
 
     filename += ".txt";
 
     vector<string> sequences = readInstance(filename);
 
-    cout << "Liczba sekwencji: " << sequences.size() << endl;
+    cout << "Number of sequences: " << sequences.size() << endl;
 
     for (const string& sequence : sequences) {
         cout << sequence << endl;
