@@ -35,22 +35,21 @@ constexpr int BLOSUM62[21][21] = {
     {-4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4,  0}  // -
 };
 
-constexpr std::array<int8_t, 128> make_aa_index() {
-    std::array<int8_t, 128> idx{};
-    for (int i = 0; i < 128; ++i) {
-        idx[i] = -1;
+inline int indexing_aminoacids(char c) {
+    switch (c) {
+        case 'A': return 0;  case 'R': return 1;  case 'N': return 2;
+        case 'D': return 3;  case 'C': return 4;  case 'Q': return 5;
+        case 'E': return 6;  case 'G': return 7;  case 'H': return 8;
+        case 'I': return 9;  case 'L': return 10; case 'K': return 11;
+        case 'M': return 12; case 'F': return 13; case 'P': return 14;
+        case 'S': return 15; case 'T': return 16; case 'W': return 17;
+        case 'Y': return 18; case 'V': return 19; case '-': return 20;
+        default:  return -1;
     }
-    for (int8_t i = 0; i < 21; ++i) {
-        idx[static_cast<unsigned char>(AMINOACIDS_ORDER[i])] = i;
-    }
-    return idx;
 }
 
-constexpr auto AMINOACID_INDEX = make_aa_index();
-
 inline int score(char a, char b) {
-    return BLOSUM62[AMINOACID_INDEX[static_cast<unsigned char>(a)]]
-                   [AMINOACID_INDEX[static_cast<unsigned char>(b)]];
+    return BLOSUM62[indexing_aminoacids(a)][indexing_aminoacids(b)];
 }
 
 }
