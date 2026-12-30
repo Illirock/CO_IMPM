@@ -3,6 +3,8 @@
 #include <vector>
 #include <string>
 #include <filesystem>
+#include <algorithm>
+#include <random>
 #include "blosum.h"
 
 using namespace std;
@@ -32,6 +34,71 @@ vector<string> readInstance(string filename) {
     return sequences;
 }
 
+vector<vector<int>> generateIndividual(vector<string> sequences) {
+
+        // Losowanie
+        static mt19937 gen(random_device{}());
+
+        // Znalezienie najdluzszej sekwencji i sumy dlugosci
+        int maxLength = 0;
+        int sumLength = 0;
+
+        for (const string& seq : sequences) {
+            maxLength = max(maxLength, (int)seq.length());
+            sumLength += seq.length();
+        }
+
+        // Losowa dlugosc chromosomu
+        int h = max(1, (maxLength + 4) / 5);
+        int maxExtra = min(h, sumLength - maxLength);
+
+        uniform_int_distribution<int> dist(0, maxExtra);
+
+        int L = maxLength + dist(gen);
+
+        // Tworzenie macierzy wypelnionej zerami
+        vector<vector<int>> chromosome(sequences.size(), vector<int>(L, 0));
+
+        // Losowanie pozycji jedynek dla kazdego wiersza
+        for (int i = 0; i < sequences.size(); i++) {
+
+            vector<int> positions(L);
+
+            for (int j = 0; j < L; j++) {
+                positions[j] = j;
+            }
+
+            shuffle(positions.begin(), positions.end(), gen);
+
+            for (int j = 0; j < sequences[i].length(); j++) {
+                chromosome[i][positions[j]] = 1;
+            }
+        }
+
+        // Usuwanie kolumn skladajacych sie z samych zer
+        vector<vector<int>> result(sequences.size());
+
+        for (int col = 0; col < L; col++) {
+
+            bool hasOne = false;
+
+            for (int row = 0; row < sequences.size(); row++) {
+                if (chromosome[row][col] == 1) {
+                    hasOne = true;
+                    break;
+                }
+            }
+
+            if (hasOne) {
+                for (int row = 0; row < sequences.size(); row++) {
+                    result[row].push_back(chromosome[row][col]);
+                }
+            }
+        }
+
+        return result;
+    }
+
 
 int main() {
     string filename;
@@ -47,6 +114,17 @@ int main() {
 
     for (const string& sequence : sequences) {
         cout << sequence << endl;
+    }
+
+    vector<vector<int>> chromosome = generateIndividual(sequences);
+
+    cout << "\nWygenerowany osobnik:\n";
+
+    for (const auto& row : chromosome) {
+        for (int bit : row) {
+            cout << bit << " ";
+        }
+        cout << endl;
     }
     //cout << blosum::score('A', 'A') << endl;
 }
