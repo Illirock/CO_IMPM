@@ -261,7 +261,10 @@ int main() {
     }
 
     int parent1 = tournamentSelection(population, fitness);
-    int parent2 = tournamentSelection(population, fitness);
+    int parent2;
+    do {
+        parent2 = tournamentSelection(population, fitness);
+    } while (parent1 == parent2);
 
     cout << endl << "Choosen parents: " << parent1 + 1 << " (fitness: " << fitness[parent1] << ") and "
     << parent2 + 1 << " (fitness: " << fitness[parent2] << ")" << endl;
