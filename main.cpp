@@ -158,6 +158,77 @@ int tournamentSelection(const vector<Chromosome>& population, const vector<int>&
     return coin(gen) == 0 ? individual1 : individual2;
 }
 
+Chromosome crossover(const Chromosome& parent1, const Chromosome& parent2) {
+
+    int rows = parent1.size();
+    int length1 = parent1[0].size();
+    int length2 = parent2[0].size();
+
+    // Losowanie punktu ciecia
+    if (length1 < 2) return parent1;
+
+    uniform_int_distribution<int> dist(1, length1 - 1);
+    int cut = dist(gen);
+
+    // Tworzenie potomka
+    Chromosome child(rows);
+
+    // Liczba jedynek wykorzystanych z pierwszego rodzica
+    vector<int> used(rows, 0);
+
+    // Kopiowanie poczatku pierwszego rodzica
+    for (int i = 0; i < rows; i++) {
+
+        for (int j = 0; j < cut; j++) {
+            child[i].push_back(parent1[i][j]);
+
+            if (parent1[i][j] == 1) {
+                used[i]++;
+            }
+        }
+    }
+
+    // Kopia drugiego rodzica
+    Chromosome suffix = parent2;
+
+    // Usuwanie pierwszych wykorzystanych aminokwasow
+    for (int i = 0; i < rows; i++) {
+
+        int removed = 0;
+
+        for (int j = 0; j < length2 && removed < used[i]; j++) {
+
+            if (suffix[i][j] == 1) {
+                suffix[i][j] = 0;
+                removed++;
+            }
+        }
+    }
+
+    // Doklejanie pozostalych kolumn drugiego rodzica
+    for (int col = 0; col < length2; col++) {
+
+        bool hasOne = false;
+
+        for (int row = 0; row < rows; row++) {
+
+            if (suffix[row][col] == 1) {
+                hasOne = true;
+                break;
+            }
+        }
+
+        if (hasOne) {
+
+            for (int row = 0; row < rows; row++) {
+                child[row].push_back(suffix[row][col]);
+            }
+        }
+    }
+
+    return child;
+}
+
 int main() {
     string filename;
 
@@ -194,4 +265,22 @@ int main() {
 
     cout << endl << "Choosen parents: " << parent1 + 1 << " (fitness: " << fitness[parent1] << ") and "
     << parent2 + 1 << " (fitness: " << fitness[parent2] << ")" << endl;
+
+    // Krzyzowanie rodzicow
+    Chromosome child = crossover(population[parent1], population[parent2]);
+
+    // Obliczanie fitness potomka
+    int childFitness = calculateFitness(child, sequences);
+
+    // Wyswietlanie wyniku
+    cout << endl << "Child fitness: " << childFitness << endl;
+
+    cout << endl << "Child chromosome:" << endl;
+
+    for (const auto& row : child) {
+        for (int bit : row) {
+            cout << bit << " ";
+        }
+        cout << endl;
+    }
 }
