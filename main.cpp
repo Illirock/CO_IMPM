@@ -1,10 +1,10 @@
-﻿#include <iostream>
-#include <fstream>
-#include <vector>
-#include <string>
+﻿#include <algorithm>
 #include <filesystem>
-#include <algorithm>
+#include <fstream>
+#include <iostream>
 #include <random>
+#include <string>
+#include <vector>
 #include "blosum.h"
 
 using namespace std;
