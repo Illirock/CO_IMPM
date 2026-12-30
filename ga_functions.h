@@ -163,17 +163,17 @@ inline int tournamentSelection(const vector<Chromosome>& population, const vecto
 }
 
 inline Chromosome crossover(const Chromosome& parent1, const Chromosome& parent2) {
-    int rows = static_cast<int>(parent1.size());
-    int length1 = static_cast<int>(parent1[0].size());
-    int length2 = static_cast<int>(parent2[0].size());
+    int rows = static_cast<int>(parent1.size());                // Liczba sekwencji
+    int parent1Length = static_cast<int>(parent1[0].size());    // Liczba kolumn pierwszego rodzica
+    int parent2Length = static_cast<int>(parent2[0].size());    // Liczba kolumn drugiego rodzica
 
-    // Losowanie punktu cięcia
-    if (length1 < 2) return parent1;
+    if (parent1Length < 2) return parent1;                   // Warunek krzyżowania się rodziców
 
-    uniform_int_distribution<int> dist(1, length1 - 1);
+    // Rozkład jednostajny definiujące miejsce cięcia u pierwszego rodzica
+    uniform_int_distribution<int> dist(1, parent1Length - 1);
     int cut = dist(gen);
 
-    Chromosome child(rows);
+    Chromosome child(rows);          // Chromosom potomny
     vector<int> used(rows, 0); // Liczba jedynek wykorzystanych z pierwszego rodzica
 
     // Kopiowanie początku pierwszego rodzica
@@ -186,11 +186,11 @@ inline Chromosome crossover(const Chromosome& parent1, const Chromosome& parent2
         }
     }
 
-    // Kopia drugiego rodzica i usuwanie pierwszych wykorzystanych aminokwasów
+    // Usuwanie wykorzystanych aminokwasów z kopii drugiego rodzica
     Chromosome suffix = parent2;
     for (int i = 0; i < rows; i++) {
         int removed = 0;
-        for (int j = 0; j < length2 && removed < used[i]; j++) {
+        for (int j = 0; j < parent2Length && removed < used[i]; j++) {
             if (suffix[i][j] == 1) {
                 suffix[i][j] = 0;
                 removed++;
@@ -198,8 +198,8 @@ inline Chromosome crossover(const Chromosome& parent1, const Chromosome& parent2
         }
     }
 
-    // Doklejanie pozostałych (niepustych) kolumn drugiego rodzica
-    for (int col = 0; col < length2; col++) {
+    // Doklejanie pozostałych (niepustych) kolumn drugiego rodzica do potomka
+    for (int col = 0; col < parent2Length; col++) {
         bool hasOne = false;
         for (int row = 0; row < rows; row++) {
             if (suffix[row][col] == 1) {
