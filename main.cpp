@@ -41,7 +41,7 @@ Chromosome generateIndividual(const vector<string>& sequences) {
     int sumLength = 0;    // Łączna długość wszystkich sekwencji w instancji
 
     for (const string& seq : sequences) {
-        maxSeqLength = max(maxSeqLength, (int)seq.length());
+        maxSeqLength = max(maxSeqLength, static_cast<int>(seq.length()));
         sumLength += seq.length();
     }
 
