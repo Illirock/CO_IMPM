@@ -53,4 +53,4 @@ inline int score(char a, char b) {
                    [AMINOACID_INDEX[static_cast<unsigned char>(b)]];
 }
 
-} // namespace blosum
+}
