@@ -12,11 +12,8 @@ vector<string> readInstance(string filename) {
     vector<string> sequences;
     string line;
 
-    // Sciezka do pliku
-    filesystem::path path = filesystem::current_path()
-        / "Instances" / filename;
-
-    ifstream file("../../../Instances/" + filename);
+    filesystem::path path = filesystem::current_path()/ "Instances" / filename;
+    ifstream file(path);
 
     if (!file.is_open()) {
         cout << "BLAD: Nie udalo sie otworzyc pliku!" << endl;
@@ -26,16 +23,13 @@ vector<string> readInstance(string filename) {
     while (getline(file, line)) {
         if (line.substr(0, 3) == "\xEF\xBB\xBF") line.erase(0, 3);
 
-        if (!line.empty()) {
-            sequences.push_back(line);
-        }
+        if (!line.empty()) sequences.push_back(line);
     }
 
     file.close();
 
     return sequences;
 }
-
 
 
 int main() {
@@ -48,8 +42,7 @@ int main() {
 
     vector<string> sequences = readInstance(filename);
 
-    cout << "\nLiczba sekwencji: "
-        << sequences.size() << endl;
+    cout << "Liczba sekwencji: " << sequences.size() << endl;
 
     for (const string& sequence : sequences) {
         cout << sequence << endl;
