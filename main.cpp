@@ -17,7 +17,7 @@ vector<string> readInstance(string filename) {
     ifstream file(path);
 
     if (!file.is_open()) {
-        cout << "BLAD: Nie udalo sie otworzyc pliku!" << endl;
+        cout << "ERROR: File couldnt be opened!" << endl;
         return sequences;
     }
 
