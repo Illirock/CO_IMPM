@@ -5,6 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 
 add_executable(CO_IMPM
         main.cpp
-        blosum.h)
+        blosum.h
+        ga_functions.h)
 
 file(COPY Instances DESTINATION ${CMAKE_BINARY_DIR})
