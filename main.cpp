@@ -141,7 +141,7 @@ int main() {
 
     Chromosome chromosome = generateIndividual(sequences);
 
-    cout << "\nWygenerowany osobnik:\n";
+    cout << "\nGenerated Individual:\n";
 
     for (const auto& row : chromosome) {
         for (int bit : row) {
@@ -149,8 +149,4 @@ int main() {
         }
         cout << endl;
     }
-
-    int fitness = calculateFitness(chromosome, sequences);
-
-    cout << endl << "Fitness (SP): " << fitness << endl;
 }
