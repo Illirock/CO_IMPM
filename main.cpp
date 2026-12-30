@@ -35,64 +35,61 @@ vector<string> readInstance(const string& filename) {
 }
 
 Chromosome generateIndividual(const vector<string>& sequences) {
-        static mt19937 gen(random_device{}());
+    static mt19937 gen(random_device{}());
 
-        int maxLength = 0;
-        int sumLength = 0;
+    int maxSeqLength = 0; // Długość najdłuższej sekwencji w instancji
+    int sumLength = 0;    // Łączna długość wszystkich sekwencji w instancji
 
-        for (const string& seq : sequences) {
-            maxLength = max(maxLength, (int)seq.length());
-            sumLength += seq.length();
+    for (const string& seq : sequences) {
+        maxSeqLength = max(maxSeqLength, (int)seq.length());
+        sumLength += seq.length();
+    }
+
+    int h = max(1, (maxSeqLength + 4) / 5);                 // 20% długości najdłuższej sekwencji (min. 1)
+    int maxExtraColumns = min(h, sumLength - maxSeqLength); // Maksymalna liczba dodatkowych kolumn
+
+    uniform_int_distribution<int> dist(0, maxExtraColumns); // Rozkład jednostajny dodatkowych kolumn
+    int L = maxSeqLength + dist(gen);                          // Początkowa liczba kolumn w macierzy
+
+    // Pusta macierz wypełniona zerami
+    Chromosome chromosome(sequences.size(), vector<int>(L, 0));
+
+    // Losowanie pozycji jedynek dla każdego wiersza
+    for (int i = 0; i < sequences.size(); i++) {
+        vector<int> positions(L);
+
+        for (int j = 0; j < L; j++) {
+            positions[j] = j;
         }
 
-        // Losowa dlugosc chromosomu
-        int h = max(1, (maxLength + 4) / 5);
-        int maxExtra = min(h, sumLength - maxLength);
+        shuffle(positions.begin(), positions.end(), gen);
 
-        uniform_int_distribution<int> dist(0, maxExtra);
+        for (int j = 0; j < sequences[i].length(); j++) {
+            chromosome[i][positions[j]] = 1;
+        }
+    }
 
-        int L = maxLength + dist(gen);
+    // Usuwanie kolumn składających się z samych zer
+    Chromosome finalChromosome(sequences.size());
 
-        // Tworzenie macierzy wypelnionej zerami
-        Chromosome chromosome(sequences.size(), vector<int>(L, 0));
+    for (int col = 0; col < L; col++) {
+        bool hasOne = false;
 
-        // Losowanie pozycji jedynek dla kazdego wiersza
-        for (int i = 0; i < sequences.size(); i++) {
-
-            vector<int> positions(L);
-
-            for (int j = 0; j < L; j++) {
-                positions[j] = j;
-            }
-
-            shuffle(positions.begin(), positions.end(), gen);
-
-            for (int j = 0; j < sequences[i].length(); j++) {
-                chromosome[i][positions[j]] = 1;
+        for (int row = 0; row < sequences.size(); row++) {
+            if (chromosome[row][col] == 1) {
+                hasOne = true;
+                break;
             }
         }
 
-        // Usuwanie kolumn skladajacych sie z samych zer
-        Chromosome result(sequences.size());
-
-        for (int col = 0; col < L; col++) {
-            bool hasOne = false;
-
+        if (hasOne) {
             for (int row = 0; row < sequences.size(); row++) {
-                if (chromosome[row][col] == 1) {
-                    hasOne = true;
-                    break;
-                }
-            }
-
-            if (hasOne) {
-                for (int row = 0; row < sequences.size(); row++) {
-                    result[row].push_back(chromosome[row][col]);
-                }
+                finalChromosome[row].push_back(chromosome[row][col]);
             }
         }
+    }
 
-        return result;
+    return finalChromosome;
 }
 
 int calculateFitness(const Chromosome& chromosome, const vector<string>& sequences) {
