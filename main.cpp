@@ -149,4 +149,8 @@ int main() {
         }
         cout << endl;
     }
+
+    int fitness = calculateFitness(chromosome, sequences);
+
+    cout << endl << "Fitness (SP): " << fitness << endl;
 }
