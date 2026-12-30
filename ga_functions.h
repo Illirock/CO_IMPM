@@ -42,9 +42,10 @@ inline vector<string> readInstance(const string& filename) {
 
 inline Chromosome removeEmptyColumns(const Chromosome& chr) {
     if (chr.empty()) return chr;
-    size_t rows = chr.size();
-    size_t cols = chr[0].size();
-    Chromosome cleaned(rows);
+
+    size_t rows = chr.size();       // Liczba sekwencji
+    size_t cols = chr[0].size();    // Liczba kolumn w macierzy
+    Chromosome cleaned(rows);       // Chromosom wyjściowy bez pustych kolumn
 
     for (size_t col = 0; col < cols; ++col) {
         bool hasOne = false;
@@ -132,7 +133,6 @@ inline int calculateFitness(const Chromosome& chromosome, const vector<string>& 
 
 inline vector<Chromosome> generatePopulation(const vector<string>& sequences, int populationSize) {
     vector<Chromosome> population;
-    population.reserve(populationSize);
 
     for (int i = 0; i < populationSize; i++) {
         population.push_back(generateIndividual(sequences));
