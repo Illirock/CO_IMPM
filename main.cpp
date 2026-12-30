@@ -166,7 +166,7 @@ int main() {
 
     vector<string> sequences = readInstance(filename);
 
-    cout << "\nNumber of sequences: " << sequences.size() << endl;
+    cout << endl << "Number of sequences: " << sequences.size() << endl;
 
     for (const string& sequence : sequences) {
         cout << sequence << endl;
@@ -199,6 +199,5 @@ int main() {
     int parent1 = tournamentSelection(population, fitness);
     int parent2 = tournamentSelection(population, fitness);
 
-    cout << "Wybrani rodzice: " << parent1 << " (fitness: " << fitness[parent1]
-         << ") oraz " << parent2 << " (fitness: " << fitness[parent2] << ")\n";
+    cout << endl << "Choosen parents: " << parent1 + 1 << " (fitness: " << fitness[parent1] << ") and " << parent2 + 1 << " (fitness: " << fitness[parent2] << ")" << endl;
 }
