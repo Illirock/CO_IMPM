@@ -136,13 +136,13 @@ int main() {
 
     vector<string> sequences = readInstance(filename);
 
-    cout << "Number of sequences: " << sequences.size() << endl;
+    cout << "\nNumber of sequences: " << sequences.size() << endl;
 
     for (const string& sequence : sequences) {
         cout << sequence << endl;
     }
 
-    vector<vector<int>> chromosome = generateIndividual(sequences);
+    Chromosome chromosome = generateIndividual(sequences);
 
     cout << "\nWygenerowany osobnik:\n";
 
@@ -152,5 +152,4 @@ int main() {
         }
         cout << endl;
     }
-    //cout << blosum::score('A', 'A') << endl;
 }
