@@ -149,7 +149,16 @@ int main() {
         cout << sequence << endl;
     }
 
-    vector<Chromosome> population = generatePopulation(sequences, 40);
+    //=================================================
+    
+    //TODO przeróbka na CONST
+    
+    int pop_s;
+    cout << endl << "Enter the population size: ";
+    cin >> pop_s;
+    //=================================================
+
+    vector<Chromosome> population = generatePopulation(sequences, pop_s);
 
     cout << endl << "Population size: " << population.size() << endl;
 
