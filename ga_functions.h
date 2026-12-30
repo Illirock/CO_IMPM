@@ -198,7 +198,7 @@ inline Chromosome crossover(const Chromosome& parent1, const Chromosome& parent2
         }
     }
 
-    // Doklejanie pozostałych (niepustych) kolumn drugiego rodzica do potomka
+    // Doklejanie niepustych kolumn drugiego rodzica do potomka
     for (int col = 0; col < parent2Length; col++) {
         bool hasOne = false;
         for (int row = 0; row < rows; row++) {
