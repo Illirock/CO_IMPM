@@ -11,6 +11,8 @@ using namespace std;
 
 typedef vector<vector<int>> Chromosome;
 
+mt19937 gen(random_device{}());
+
 vector<string> readInstance(const string& filename) {
     vector<string> sequences;
     string line;
@@ -25,6 +27,7 @@ vector<string> readInstance(const string& filename) {
 
     while (getline(file, line)) {
         if (line.substr(0, 3) == "\xEF\xBB\xBF") line.erase(0, 3);
+        if (!line.empty() && line.back() == '\r') line.pop_back();
 
         if (!line.empty()) sequences.push_back(line);
     }
@@ -35,8 +38,6 @@ vector<string> readInstance(const string& filename) {
 }
 
 Chromosome generateIndividual(const vector<string>& sequences) {
-    static mt19937 gen(random_device{}());
-
     int maxSeqLength = 0; // Długość najdłuższej sekwencji w instancji
     int sumLength = 0;    // Łączna długość wszystkich sekwencji w instancji
 
@@ -133,13 +134,35 @@ vector<Chromosome> generatePopulation(const vector<string>& sequences, int popul
     return population;
 }
 
+int tournamentSelection(const vector<Chromosome>& population, const vector<int>& fitness)
+{
+    int n = static_cast<int>(population.size());        // Rozmiar populacji
+    if (n <= 1) return 0;
+
+    uniform_int_distribution<int> dist(0, n - 1); // Rozkład jednostajny osobników w populacji
+
+    // Losowanie dwóch różnych osobników do turnieju
+    int individual1 = dist(gen);
+    int individual2;
+    do {
+        individual2 = dist(gen);
+    } while (individual2 == individual1);
+
+    // Wyłanianie zwycięzcy turnieju
+    if (fitness[individual1] > fitness[individual2]) return individual1;
+    if (fitness[individual2] > fitness[individual1]) return individual2;
+
+    uniform_int_distribution<int> coin(0, 1);
+    return coin(gen) == 0 ? individual1 : individual2;
+}
+
 int main() {
     string filename;
 
     cout << "Enter the name of the instance: ";
     cin >> filename;
 
-    filename += (filename.size() >= 4 && filename.substr(filename.size() - 4) == ".txt") ? "" : ".txt";
+    filename += ".txt";
 
     vector<string> sequences = readInstance(filename);
 
@@ -167,4 +190,15 @@ int main() {
 
         cout << "Individual " << i + 1 << " | Fitness: " << fitness << endl;
     }
+
+    vector<int> fitness(population.size());
+    for (size_t i = 0; i < population.size(); i++) {
+        fitness[i] = calculateFitness(population[i], sequences);
+    }
+
+    int parent1 = tournamentSelection(population, fitness);
+    int parent2 = tournamentSelection(population, fitness);
+
+    cout << "Wybrani rodzice: " << parent1 << " (fitness: " << fitness[parent1]
+         << ") oraz " << parent2 << " (fitness: " << fitness[parent2] << ")\n";
 }
