@@ -15,7 +15,10 @@ using Chromosome = vector<vector<int>>;
 
 inline mt19937 gen(random_device{}());
 
+// Stałe regulujące GA
 constexpr int POPULATION_SIZE = 40;
+constexpr double CROSSOVER_RATE = 0.8;
+constexpr double MUTATION_RATE = 0.3;
 
 inline vector<string> readInstance(const string& filename) {
     vector<string> sequences;
