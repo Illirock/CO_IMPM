@@ -239,7 +239,7 @@ inline void shiftGapMutation(Chromosome& chromosome) {
     if (gapPositions.empty() || aminoAcidPositions.empty()) return;
 
     // Rozkłady jednostajne decydujące która luka i aminokwas zamieniaja się miejscem w sekwencji
-    uniform_int_distribution<int> gapSwapIndex(0, static_cast<int>(aminoAcidPositions.size()) - 1);
+    uniform_int_distribution<int> gapSwapIndex(0, static_cast<int>(gapPositions.size()) - 1);
     uniform_int_distribution<int> aminoAcidSwapIndex(0, static_cast<int>(aminoAcidPositions.size()) - 1);
 
     int gapCol = gapPositions[gapSwapIndex(gen)];
