@@ -231,11 +231,7 @@ inline void shiftGapMutation(Chromosome& chromosome) {
     vector<int> gapPositions; // Indeksy luk w sekwencji
     vector<int> aminoAcidPositions;  // Indeksy aminokwasów w sekwencji
     for (int col = 0; col < cols; ++col) {
-        if (chromosome[row][col] == 0) {
-            gapPositions.push_back(col);
-        } else {
-            aminoAcidPositions.push_back(col);
-        }
+        (chromosome[row][col] == 0 ? gapPositions : aminoAcidPositions).push_back(col);
     }
     if (gapPositions.empty() || aminoAcidPositions.empty()) return;
 
@@ -267,4 +263,10 @@ inline void insertGapMutation(Chromosome& chromosome) {
     }
 
     chromosome = removeEmptyColumns(chromosome);
+}
+
+inline void mutate(Chromosome& chromosome) {
+    // Rozkład jednostajny decydujący o rodzaju mutacji
+    uniform_real_distribution<double> dist(0.0, 1.0);
+    dist(gen) < 0.8 ? shiftGapMutation(chromosome) : insertGapMutation(chromosome);
 }
