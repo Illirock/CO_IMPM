@@ -54,5 +54,9 @@ int main() {
         cout << endl;
     }
 
+    // Mutacja
+    mutate(child);
+    cout << "\nIs valid: " << (validateChromosome(child, sequences) ? "YES" : "NO") << endl;
+
     return 0;
 }
