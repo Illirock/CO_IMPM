@@ -273,3 +273,39 @@ inline void mutate(Chromosome& chromosome) {
     uniform_real_distribution<double> dist(0.0, 1.0);
     dist(gen) < 0.8 ? shiftGapMutation(chromosome) : insertGapMutation(chromosome);
 }
+
+inline bool validateChromosome(const Chromosome& chromosome, const vector<string>& sequences) {
+    if (chromosome.empty() || chromosome[0].empty() || chromosome.size() != sequences.size()) return false;
+
+    size_t rows = chromosome.size();    // Liczba sekwencji
+    size_t cols = chromosome[0].size(); // Liczba kolumn w macierzy
+
+    // Walidacja chromosomu: długość wierszy, poprawność bitów oraz liczba aminokwasów
+    for (size_t i = 0; i < rows; ++i) {
+        if (chromosome[i].size() != cols) return false;
+
+        size_t onesCount = 0;
+        for (size_t j = 0; j < cols; ++j) {
+            if (chromosome[i][j] != 0 && chromosome[i][j] != 1) return false;
+
+            if (chromosome[i][j] == 1) onesCount++;
+        }
+
+        if (onesCount != sequences[i].length()) return false;
+    }
+
+    // Walidacja chromosomu: brak pustych kolumn
+    for (size_t col = 0; col < cols; ++col) {
+        bool hasOne = false;
+        for (size_t row = 0; row < rows; ++row) {
+            if (chromosome[row][col] == 1) {
+                hasOne = true;
+                break;
+            }
+        }
+
+        if (!hasOne) return false;
+    }
+
+    return true;
+}
