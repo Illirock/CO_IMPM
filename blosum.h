@@ -1,8 +1,5 @@
 #pragma once
 
-#include <array>
-#include <cstdint>
-
 namespace blosum {
 
 constexpr char AMINOACIDS_ORDER[21] = {
