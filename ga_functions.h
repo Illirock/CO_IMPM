@@ -217,3 +217,54 @@ inline Chromosome crossover(const Chromosome& parent1, const Chromosome& parent2
 
     return child;
 }
+
+inline void shiftGapMutation(Chromosome& chromosome) {
+    if (chromosome.empty() || chromosome[0].empty()) return;
+
+    int rows = static_cast<int>(chromosome.size());    // Liczba sekwencji
+    int cols = static_cast<int>(chromosome[0].size()); // Liczba kolumn w macierzy
+
+    // Rozkład jednostajny decydujący, który wiersz ulegnie mutacji
+    uniform_int_distribution<int> rowIndex(0, rows - 1);
+    int row = rowIndex(gen);
+
+    vector<int> gapPositions; // Indeksy luk w sekwencji
+    vector<int> aminoAcidPositions;  // Indeksy aminokwasów w sekwencji
+    for (int col = 0; col < cols; ++col) {
+        if (chromosome[row][col] == 0) {
+            gapPositions.push_back(col);
+        } else {
+            aminoAcidPositions.push_back(col);
+        }
+    }
+    if (gapPositions.empty() || aminoAcidPositions.empty()) return;
+
+    // Rozkłady jednostajne decydujące która luka i aminokwas zamieniaja się miejscem w sekwencji
+    uniform_int_distribution<int> gapSwapIndex(0, static_cast<int>(aminoAcidPositions.size()) - 1);
+    uniform_int_distribution<int> aminoAcidSwapIndex(0, static_cast<int>(aminoAcidPositions.size()) - 1);
+
+    int gapCol = gapPositions[gapSwapIndex(gen)];
+    int aminoAcidCol = aminoAcidPositions[aminoAcidSwapIndex(gen)];
+
+    swap(chromosome[row][gapCol], chromosome[row][aminoAcidCol]);
+
+    chromosome = removeEmptyColumns(chromosome);
+}
+
+inline void insertGapMutation(Chromosome& chromosome) {
+    if (chromosome.empty() || chromosome[0].empty()) return;
+
+    int rows = static_cast<int>(chromosome.size());    // Liczba sekwencji
+    int cols = static_cast<int>(chromosome[0].size()); // Liczba kolumn w macierzy
+
+    // Rozkład jednostajny decydujący o pozycji wstawienia nowej luki
+    uniform_int_distribution<int> posDist(0, cols);
+
+    // Wstawienie jednej luki w losowym miejscu każdego wiersza
+    for (int row = 0; row < rows; ++row) {
+        int pos = posDist(gen);
+        chromosome[row].insert(chromosome[row].begin() + pos, 0);
+    }
+
+    chromosome = removeEmptyColumns(chromosome);
+}
