@@ -257,12 +257,12 @@ inline void insertGapMutation(Chromosome& chromosome) {
     int cols = static_cast<int>(chromosome[0].size()); // Liczba kolumn w macierzy
 
     // Rozkład jednostajny decydujący o pozycji wstawienia nowej luki
-    uniform_int_distribution<int> posDist(0, cols);
+    uniform_int_distribution<int> gapInsertIndex(0, cols);
 
     // Wstawienie jednej luki w losowym miejscu każdego wiersza
     for (int row = 0; row < rows; ++row) {
-        int pos = posDist(gen);
-        chromosome[row].insert(chromosome[row].begin() + pos, 0);
+        int gap = gapInsertIndex(gen);
+        chromosome[row].insert(chromosome[row].begin() + gap, 0);
     }
 
     chromosome = removeEmptyColumns(chromosome);
